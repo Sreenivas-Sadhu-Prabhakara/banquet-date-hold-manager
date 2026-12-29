@@ -44,6 +44,11 @@ func TestParseMoneyRejects(t *testing.T) {
 		"abc",            // not a number
 		"12,34,5",        // last group not three digits
 		"99999999999999", // far past the ceiling
+		// Digit strings that fit in int64 but overflow major*100 and used to
+		// wrap to a wrong value (0 or negative) that slipped past the ceiling.
+		"184467440737095516.16",
+		"92233720368547758.08",
+		"99999999999999999",
 	}
 	for _, in := range bad {
 		if got, err := ParseMoney(in); err == nil {

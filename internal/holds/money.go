@@ -89,6 +89,13 @@ func ParseMoney(raw string) (Money, error) {
 	if err != nil {
 		return 0, fmt.Errorf("%q is too large an amount", raw)
 	}
+	// Bound the whole-unit part before multiplying by 100: a digit string that
+	// fits in int64 can still overflow in major*100 and wrap to a wrong (even
+	// positive or zero) value that would slip past the ceiling check below. Rs
+	// 1.84e17 silently read as 0 before this guard.
+	if major > int64(MaxMinor)/100 {
+		return 0, fmt.Errorf("%q is larger than this tool will hold (%s)", raw, FormatMinor(MaxMinor))
+	}
 	minor, _ := strconv.ParseInt(fracPart, 10, 64)
 	total := Money(major*100 + minor)
 	if total > MaxMinor {
