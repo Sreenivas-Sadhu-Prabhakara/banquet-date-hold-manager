@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Banquet Date-Hold Manager · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for banquet halls, resorts and event venues in India and the Philippines: tentative date holds that expire on their own unless a deposit confirms them, deposit tracking, and a public availability view — so a date is never double-booked and never parked forever by a hold nobody cleared.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Banquet Date-Holds <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Banquet halls, resorts &amp; event venues · India and the Philippines</p>
+    <h1>Hold a date without losing it — and without booking it twice</h1>
+    <p class="lede">Wedding and function venues take date enquiries by phone and WhatsApp, hold dates "for now", and then either double-book because two staff said yes, or lose a date that sat on a tentative hold nobody remembered to clear. This keeps every hold in one register on the venue's own machine: holds that expire on their own unless a deposit confirms them, and a public availability view that shows only open, held or booked — never an enquirer's name.</p>
+    <div class="who">
+      <span class="pill">Wedding &amp; function venues, resorts, halls, lawns, kalyana mandapams</span>
+      <span class="pill reg">No statutory form — your own private booking record</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is one register of what has happened to each date, split into the spaces a venue books out (halls, lawns) and the slots a date can take (a whole day, or a morning and an evening function). You place a <strong>tentative hold</strong> on a space, slot and date for the enquirer who asked; the hold stands for a few days — a week by default, whatever you set — and then <strong>expires on its own</strong> and frees the date, unless a <strong>deposit</strong> comes in first and confirms it.</p>
+
+    <p><strong>It will not hand one slot to two parties.</strong> When you try to hold a date that is already held or confirmed for that same space and slot, the tool refuses and names who holds it. Spaces and slots are chosen from the lists you set up, and a date typed two ways — "Grand Hall" and "grand&nbsp;&nbsp;hall." — is matched as the same place, with case, spaces and punctuation ignored, so a look-alike spelling can never read as a second free slot.</p>
+
+    <p><strong>A hold lapses when it should, not before and not after.</strong> A hold is live through the whole of its hold-until day; the day after, it is expired and the date is open again. A confirmed booking — one whose deposits have met the amount you require — never expires and never frees its slot, however far ahead you look.</p>
+
+    <p><strong>Deposits confirm; partial deposits do not.</strong> You record each deposit as it comes in, with the day you received it. A booking is confirmed only once the money held reaches the deposit you require; ₹20,000 against a ₹50,000 requirement leaves the date still tentative, and the tool says so rather than quietly locking the date on a part payment.</p>
+
+    <p><strong>A public availability view with no personal data.</strong> One tab shows, for a space across a range of dates, whether each slot is open, on hold or booked — and nothing else. No enquirer name, no phone number, no deposit figure. It is safe to turn the screen around, screenshot or print for someone asking about a date.</p>
+
+    <h2>Who it's for</h2>
+    <p>Banquet halls, marriage and function halls, kalyana mandapams, resorts, clubhouses, rooftop and lawn venues, and small caterers who hold dates — in <strong>India</strong> and the <strong>Philippines</strong>. The venues where the person who answers the enquiry is also the person who runs the event, and "we'll hold it for you" is said a dozen times a week with nothing written down.</p>
+
+    <h2>The rules it implements</h2>
+    <p><strong>Holding a date for an event is a private commercial arrangement, not a regulated activity.</strong> There is no statute, no prescribed form, no official register and no filing deadline behind a date hold, so this tool cites none and invents none. Every figure it uses is a working convention you set and change — how many days a hold stands, and what deposit confirms a date — and the tool's arithmetic always follows your figure once you have set it. The deposit itself is money your venue takes under your own booking terms; this tool records it, and settles nothing and refunds nothing on anyone's behalf.</p>
+    <p>If your venue issues a GST tax invoice for the hall hire or the catering, that is a separate job with its own current rate, and a separate Open MSME tool does it — see <em>Other Open MSME tools for venues and events</em> below. This tool is the booking diary, not the billing system.</p>
+
+    <h2>What makes a hold honest</h2>
+    <p><strong>The register is append-only.</strong> Nothing is ever edited or deleted. A mistake — the wrong date, the wrong name — is corrected by a new entry that supersedes the old one and says which one it replaces; the old entry stays, marked as corrected. Only a tentative hold with no money on it can be corrected this way; once a deposit is recorded, you cancel the booking (recording any refund) and place a fresh hold, so a money trail is never quietly detached from the date it belongs to.</p>
+    <p><strong>Every status and every rupee is replayed, never stored.</strong> Whether a date is free, and how much is held against a booking, is worked out fresh each time by reading the log of events — never read from a running total that could drift out of step with the entries behind it. A deposit recorded late gives the same total as one recorded in order.</p>
+    <p><strong>The ledger is tamper-evident.</strong> Each entry carries a SHA-256 hash of the entry before it and its own contents, so the entries form a chain. A <em>Check the ledger is intact</em> button re-walks the chain and names the first entry that does not match — proof that the file was changed outside this tool. On startup the tool refuses a data file whose chain does not verify, rather than opening a hand-edited ledger as if it were sound.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o banquet-date-hold-manager .
+./banquet-date-hold-manager
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./banquet-date-hold-manager -addr 127.0.0.1:8322 -data ~/bookings.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Settings &amp; data</strong>: pick your currency, type in your spaces (one hall or lawn per line) and the slots a date splits into (a single "Whole day", or "Morning" and "Evening"), and set the default hold period and the deposit that confirms a date. Then place holds as the enquiries come in.</p>
+
+    <h2>A worked example</h2>
+    <p class="note">The figures below are made up, to show the shape. The tool starts empty — it never ships example bookings whose numbers you might copy by mistake.</p>
+    <p>Rosewood Banquets sets a 7-day default hold and a ₹50,000 deposit to confirm. On 1&nbsp;January a bride asks to hold the <strong>Grand Hall, Evening, on 14&nbsp;March</strong>. You place the hold; it stands until 8&nbsp;January.</p>
+    <ul>
+      <li>Another enquirer asks for the <strong>same hall, same evening, same date</strong>. The tool refuses: that slot is already held by the first party. The <strong>Morning</strong> slot on the 14th is still open, and a different function can hold that.</li>
+      <li>On 5&nbsp;January the bride pays ₹20,000. The booking stays <strong>held</strong> — ₹20,000 of ₹50,000 is a part payment, not a confirmation. On 6&nbsp;January she pays the ₹30,000 balance; now ₹50,000 is held and the booking is <strong>confirmed</strong>. From here it blocks the date for good, even a year on.</li>
+      <li>Had no deposit come in, the hold would have read <strong>held</strong> through the whole of 8&nbsp;January and <strong>expired</strong> on 9&nbsp;January — the 14&nbsp;March evening open again for the next enquirer, with the lapsed hold kept in the record.</li>
+    </ul>
+    <p>Reading it by hand: ₹20,000 + ₹30,000 = ₹50,000 held, which equals the ₹50,000 required, so the state is confirmed and the net held is ₹50,000.00 — exactly what the booking card and the exported CSV show.</p>
+
+    <h2>Where your data is stored</h2>
+    <p>In one JSON file named by <code>-data</code>, holding your venue settings and every booking event. The path is printed when the tool starts and shown in the interface. Back it up by copying that one file.</p>
+    <p>The ledger holds your enquirers' names, their phone numbers and their deposits. It is written with <strong>owner-only permissions</strong>, readable by the account that runs the tool and nobody else, and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. An identifier never appears in a log line or an exported filename.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to the loopback address, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font. It sends no message to any enquirer on your behalf: it is a diary, not a messenger.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Holds that expire themselves</h3>
+        <p>A tentative hold stands for the days you set, then lapses and frees the date — unless a deposit confirms it first. No stale hold parks a date forever because nobody remembered to clear it.</p>
+      </div>
+      <div class="feat">
+        <h3>No double-booking</h3>
+        <p>A hold on a slot already held or booked is refused, naming who holds it. Look-alike spellings of a space or slot are matched as one, so a clash can never be missed on a typo.</p>
+      </div>
+      <div class="feat">
+        <h3>Deposit tracking that confirms</h3>
+        <p>Record each deposit as it arrives. A date is confirmed only when the money held meets the amount you require; a part payment leaves it tentative and says so. Amounts are in whole paise or centavos — never a rounded-off float.</p>
+      </div>
+      <div class="feat">
+        <h3>A public availability view</h3>
+        <p>Open, held or booked for each slot across a range of dates — and nothing else. No name, no number, no figure. Safe to show or print for an enquirer.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only, with corrections</h3>
+        <p>Nothing is edited or deleted. A mistake is a new entry that supersedes the old one, kept visibly. Totals are replayed from the log, so they cannot drift.</p>
+      </div>
+      <div class="feat">
+        <h3>Tamper-evident ledger</h3>
+        <p>A SHA-256 hash chain over the entries, with a verify button that names the first broken entry, and a startup check that refuses a file edited outside the tool.</p>
+      </div>
+      <div class="feat">
+        <h3>Spreadsheet export</h3>
+        <p>The whole booking register downloads as one CSV — your own backup alongside the live JSON file — with amounts in your currency and the state of each booking as of the day you ask about.</p>
+      </div>
+      <div class="feat">
+        <h3>Two currencies</h3>
+        <p>Rupee or peso, a label on your venue only — both carry two minor digits and the arithmetic is identical and exact.</p>
+      </div>
+    </div>
+
+    <h2>Other Open MSME tools for venues and events</h2>
+    <p>This tool holds dates. For the jobs around a booking, other Open MSME tools do one thing each:</p>
+    <pre tabindex="0">No-Show Deposit &amp; Policy Collector
+  https://sreenivas-sadhu-prabhakara.github.io/no-show-deposit-policy-collector/
+Hotel Room GST Rate &amp; Tax-Invoice Helper
+  https://sreenivas-sadhu-prabhakara.github.io/hotel-room-gst-rate-tax-invoice/
+Caterer Per-Plate Cost &amp; Quote Engine
+  https://sreenivas-sadhu-prabhakara.github.io/caterer-per-plate-cost-quote-engine/
+Wedding &amp; Event Budget + Vendor Payment Tracker
+  https://sreenivas-sadhu-prabhakara.github.io/wedding-event-budget-vendor-payment/</pre>
+
+    <div class="note">
+      <p>This is a booking diary, not legal or tax advice and not a payment service. It knows only what you typed in: a hold you did not add cannot appear, and a date typed wrongly stays wrong. The default hold period and deposit are starting conventions, not rules — set them to your own venue's terms. Cross-device sync is not possible without a server: this tool keeps one register on one machine, and it does not claim otherwise.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

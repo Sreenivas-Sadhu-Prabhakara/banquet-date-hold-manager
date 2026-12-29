@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Banquet Date-Hold Manager · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Banquet Date-Holds <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Banquet halls, resorts &amp; event venues · India and the Philippines</p>
+    <h1>Hold a date without losing it — and without booking it twice</h1>
+    <p class="lede">Tentative holds that expire on their own unless a deposit confirms them, so a date is never quietly double-booked and never parked forever by a hold nobody cleared. One register, on your own machine.</p>
+    <div class="who">
+      <span class="pill">Wedding &amp; function venues, resorts, halls, lawns</span>
+      <span class="pill reg">No statutory form — your own booking record</span>
+      <span class="pill">Runs on your machine, nothing sent out</span>
+    </div>
+  </section>
+
+  <div class="controls" id="setup-warn" hidden>
+    <p class="note">Start under <strong>Settings &amp; data</strong>: add your spaces (halls, lawns) and the time slots a date splits into. You cannot place a hold until the venue has at least one space.</p>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <label for="space">Space <span class="hint">which hall or lawn</span></label>
+      <select id="space"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="availability" aria-pressed="true">Availability</button>
+    <button type="button" data-tab="hold" aria-pressed="false">Place a hold</button>
+    <button type="button" data-tab="bookings" aria-pressed="false">Bookings</button>
+    <button type="button" data-tab="data" aria-pressed="false">Settings &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── availability (the view an enquirer may see) ───────── -->
+  <section class="card panel" id="panel-availability">
+    <h2>Availability</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="av-from">From</label>
+        <div class="inp"><input type="date" id="av-from"></div>
+      </div>
+      <div class="field">
+        <label for="av-to">To</label>
+        <div class="inp"><input type="date" id="av-to"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn ghost" id="av-month">This month</button>
+      <button type="button" class="btn primary" id="av-show">Show availability</button>
+    </div>
+    <div id="av-summary"></div>
+    <div id="av-board" class="daygrid" aria-live="polite"></div>
+    <p class="note">This view carries <strong>no enquirer names, contacts or deposits</strong> — only whether each slot is open, held or booked. It is safe to turn your screen around, screenshot or print for an enquirer. Availability is worked out <strong>as of the date above</strong> (today by default): an expired hold frees its slot, a confirmed booking never does. It shows only what you have typed in — a hold you did not add cannot appear.</p>
+  </section>
+
+  <!-- ───────── place a hold ───────── -->
+  <section class="card panel" id="panel-hold" hidden>
+    <h2 id="hold-title">Place a tentative hold</h2>
+    <div class="note" id="correct-banner" hidden></div>
+    <form id="hold-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="h-space">Space</label>
+          <select id="h-space"></select>
+        </div>
+        <div class="field">
+          <label for="h-slot">Slot</label>
+          <select id="h-slot"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="h-date">Function date <span class="hint">the day of the event</span></label>
+          <div class="inp"><input type="date" id="h-date" required></div>
+        </div>
+        <div class="field">
+          <label for="h-until">Hold until <span class="hint">the hold lapses the day after</span></label>
+          <div class="inp"><input type="date" id="h-until"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="h-enquirer">Enquirer's name</label>
+        <input type="text" id="h-enquirer" maxlength="120" required>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="h-contact">Contact <span class="hint">phone or note, optional</span></label>
+          <input type="text" id="h-contact" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="h-deposit">Deposit to confirm <span class="hint">what must come in to lock the date</span></label>
+          <div class="inp has-pre"><span class="pre" id="h-deposit-cur">₹</span><input type="text" id="h-deposit" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="h-note">Note <span class="hint">optional</span></label>
+        <input type="text" id="h-note" maxlength="200">
+      </div>
+      <div class="btnrow">
+        <button type="submit" class="btn primary" id="hold-submit">Place hold</button>
+        <button type="button" class="btn ghost" id="hold-reset">Clear</button>
+      </div>
+    </form>
+    <p class="note">A hold is refused if the slot is already held or booked on that date — the tool will not hand one slot to two parties. The date you type is the day on your machine when you enter it.</p>
+  </section>
+
+  <!-- ───────── bookings ───────── -->
+  <section class="card panel" id="panel-bookings" hidden>
+    <h2>Bookings</h2>
+    <div class="seg" id="book-filter" role="group" aria-label="Filter bookings">
+      <button type="button" data-filter="live" aria-pressed="true">Live</button>
+      <button type="button" data-filter="all" aria-pressed="false">All</button>
+    </div>
+    <div id="book-list"></div>
+    <p class="note">The money held on each booking is added up from the deposits recorded against it — it is never a stored figure that could drift. A mistake is fixed by a new entry that supersedes the old one, kept visibly. Nothing here is ever edited or deleted, so the record of what happened to a date stays intact.</p>
+  </section>
+
+  <!-- ───────── settings & data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Settings</h2>
+    <form id="settings-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="s-name">Venue name</label>
+          <input type="text" id="s-name" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="s-currency">Currency</label>
+          <select id="s-currency">
+            <option value="INR">India — rupee (₹)</option>
+            <option value="PHP">Philippines — peso (₱)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-spaces">Spaces <span class="hint">one per line — halls, lawns, the rooms you book out</span></label>
+        <textarea id="s-spaces" rows="4"></textarea>
+      </div>
+      <div class="field">
+        <label for="s-slots">Slots <span class="hint">one per line — how a date splits, e.g. Morning / Evening, or just Whole day</span></label>
+        <textarea id="s-slots" rows="3"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-holddays">Default hold period <span class="hint">days</span></label>
+          <div class="inp has-suf"><input type="number" id="s-holddays" min="1" max="730"><span class="suf">days</span></div>
+        </div>
+        <div class="field">
+          <label for="s-deposit">Default deposit to confirm</label>
+          <div class="inp has-pre"><span class="pre" id="s-deposit-cur">₹</span><input type="text" id="s-deposit" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button type="submit" class="btn primary">Save settings</button>
+      </div>
+    </form>
+
+    <h2 class="mt">Your data</h2>
+    <p class="prose">Everything lives in one JSON file on this machine, written so only you can read it. Back it up by copying that one file. Nothing is ever sent anywhere.</p>
+    <dl class="kv">
+      <dt>Data file</dt><dd id="d-datafile" class="mono"></dd>
+    </dl>
+    <div class="btnrow">
+      <a class="btn ghost" id="d-export" href="/api/bookings.csv" download>Export bookings (CSV)</a>
+      <button type="button" class="btn ghost" id="d-verify">Check the ledger is intact</button>
+    </div>
+    <div id="d-verify-out"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · runs on your machine</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
